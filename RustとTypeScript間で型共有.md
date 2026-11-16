@@ -6,5 +6,16 @@ React Routerを使用してUIを作成するときに、Rustから型共有を�
 - typeshare
 - specta
 
-今段階では、ここの技術選定は`ts-rs`で良いと考えている。
-[参考記事](https://zenn.dev/ayaextech_fill/articles/new-rust-shared-type-to-typescript-gear-mesh)
+## 使用方法
+```rust
+#[derive(ts_rs::TS)]
+#[ts(export)]
+struct User {
+    user_id: i32,
+    first_name: String,
+    last_name: String,
+}
+```
+```zsh
+cargo test
+```
